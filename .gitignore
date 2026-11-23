@@ -1,0 +1,21 @@
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.ruff_cache/
+*.egg
+
+# Sorties d'audit locales
+audit_output/
+audit_output_*/
+*.log
+
+# OS / éditeur
+.DS_Store
+.idea/
+.vscode/
+.cursor/
+.claude/

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <title>ReproAudit-GL — Rapport d'audit</title>
+  <style>
+    :root { --ok:#0a7a32; --fail:#b00020; --na:#6b5b00; --bg:#f7f7f5; --card:#fff; }
+    body { font-family: Georgia, "Times New Roman", serif; margin: 0; background: var(--bg); color: #1a1a1a; }
+    header { background: #102a43; color: #fff; padding: 1.5rem 2rem; }
+    header h1 { margin: 0 0 .4rem; font-size: 1.6rem; }
+    main { max-width: 920px; margin: 1.5rem auto; padding: 0 1rem 3rem; }
+    .meta, .summary, .limits, table { background: var(--card); border-radius: 8px; padding: 1rem 1.2rem; margin-bottom: 1rem; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+    .badge { display: inline-block; padding: .2rem .6rem; border-radius: 4px; font-weight: bold; }
+    .badge.n3, .badge.verified { background: #d8f3dc; color: var(--ok); }
+    .badge.n2 { background: #cce3de; color: #006d77; }
+    .badge.n1 { background: #fff3bf; color: #5c4b00; }
+    .badge.n0, .badge.failed { background: #ffe3e3; color: var(--fail); }
+    .badge.not_evaluable { background: #fff3bf; color: var(--na); }
+    table { width: 100%; border-collapse: collapse; padding: 0; overflow: hidden; }
+    th, td { text-align: left; padding: .65rem .8rem; border-bottom: 1px solid #e6e6e6; vertical-align: top; font-size: .95rem; }
+    th { background: #e8eef5; }
+    footer { text-align: center; color: #666; font-size: .85rem; margin-top: 2rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>ReproAudit-GL — Rapport d'audit</h1>
+    <div>Outil {{ report.tool_version }} · Grille {{ report.grid_version }} · {{ report.timestamp }}</div>
+  </header>
+  <main>
+    <section class="meta">
+      <p><strong>Cible :</strong> {{ report.target_input }}</p>
+      <p><strong>Commit / hash :</strong> {{ report.commit_or_hash or "—" }}</p>
+      <p><strong>Mode :</strong> {{ report.mode }}</p>
+    </section>
+
+    <section class="summary">
+      <p>
+        <strong>Niveau :</strong>
+        <span class="badge {{ report.level }}">{{ report.level }} — {{ report.level_label }}</span>
+      </p>
+      <p>
+        <strong>Score indicatif :</strong>
+        {% if report.indicative_score is not none %}
+          {{ "%.0f"|format(report.indicative_score) }}/100
+          sur {{ "%.0f"|format(report.coverage * 100) }} % du périmètre
+        {% else %}
+          n/a
+        {% endif %}
+      </p>
+    </section>
+
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Critère</th>
+          <th>État</th>
+          <th>Pts</th>
+          <th>Preuve</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for c in report.criteria %}
+        <tr>
+          <td>{{ c.id }}</td>
+          <td>{{ c.name }}</td>
+          <td><span class="badge {{ c.status.value }}">{{ c.status.value }}</span></td>
+          <td>{{ "%.1f"|format(c.points) }}/{{ c.weight }}</td>
+          <td>{{ c.evidence }}{% if c.reason %}<br><em>{{ c.reason }}</em>{% endif %}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    <section class="limits">
+      <h2>Ce que cet audit ne vérifie pas</h2>
+      <ul>
+        {% for item in report.limitations %}
+        <li>{{ item }}</li>
+        {% endfor %}
+      </ul>
+    </section>
+
+    <footer>ReproAudit-GL — Groupe 15 / INF4027 · ré-exécutabilité technique, pas badge ACM</footer>
+  </main>
+</body>
+</html>

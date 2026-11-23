@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: If you use this demo artefact, please cite ReproAudit-GL.
+title: Demo Repo for ReproAudit-GL
+authors:
+  - family-names: Groupe 15
+    given-names: INF4027
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.9999999

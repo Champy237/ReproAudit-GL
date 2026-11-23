@@ -1,0 +1,53 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "reproaudit-gl"
+version = "0.1.0"
+description = "Audit de la ré-exécutabilité technique des artefacts de recherche (Python)"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Groupe 15 — INF4027" }]
+dependencies = [
+  "typer>=0.12",
+  "rich>=13.7",
+  "jinja2>=3.1",
+  "nbformat>=5.10",
+  "PyYAML>=6.0",
+  "packaging>=24.0",
+  "stdlib-list>=0.10",
+  "docker>=7.0",
+  "GitPython>=3.1",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "ruff>=0.4"]
+
+[project.scripts]
+reproaudit = "reproaudit.cli:app"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["reproaudit*"]
+
+[tool.setuptools.package-data]
+reproaudit = ["templates/*.j2"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+norecursedirs = ["fixtures", "examples", ".venv", "dist", "build"]
+
+[tool.ruff]
+target-version = "py311"
+src = ["reproaudit", "tests"]
+exclude = ["tests/fixtures", "examples", ".venv"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = [
+  "B008",  # Typer Option/Argument dans les signatures
+  "E501",  # lignes longues OK pour MVP
+]
