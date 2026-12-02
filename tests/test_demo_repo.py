@@ -23,7 +23,7 @@ def test_demo_static_quality() -> None:
     assert ev.has_data_sample
     assert ev.seeds
     assert ev.candidate_command
-    assert ev.archival_ids
+    assert not ev.archival_ids
 
 
 def test_demo_has_dockerfile() -> None:

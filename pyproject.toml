@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "reproaudit-gl"
-version = "0.1.0"
+version = "0.1.1"
 description = "Audit de la ré-exécutabilité technique des artefacts de recherche (Python)"
 readme = "README.md"
 requires-python = ">=3.11"

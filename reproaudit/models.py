@@ -158,7 +158,7 @@ class CriterionResult:
 class AuditReport:
     """Rapport final Module 4."""
 
-    tool_version: str = "0.1.0"
+    tool_version: str = "0.1.1"
     grid_version: str = "grid-v0.9"
     timestamp: str | None = None
     target_input: str | None = None

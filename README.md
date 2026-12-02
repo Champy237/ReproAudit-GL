@@ -4,7 +4,9 @@
 
 Workshop **INF4027** — *Génie logiciel à l'ère de l'intelligence artificielle*  
 Groupe 15 — Université de Yaoundé I  
-Version outil : `0.1.0` · Grille : `grid-v0.9`
+Version outil : `0.1.1` · Grille : `grid-v0.9`
+
+Archive du projet : [DOI Zenodo (toutes les versions)](https://doi.org/10.5281/zenodo.24741330) · [version v0.1.0](https://doi.org/10.5281/zenodo.24741331)
 
 ---
 

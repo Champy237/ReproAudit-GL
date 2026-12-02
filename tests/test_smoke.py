@@ -8,7 +8,7 @@ runner = CliRunner()
 
 
 def test_version_constant() -> None:
-    assert __version__ == "0.1.0"
+    assert __version__ == "0.1.1"
 
 
 def test_cli_help() -> None:

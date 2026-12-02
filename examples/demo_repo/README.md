@@ -27,7 +27,7 @@ Un échantillon minimal est fourni dans `data/sample.csv`.
 ## Results
 
 - Sortie attendue : `results/out.txt` (contenu `ok`)
-- Identifiant d'archivage (exemple) : DOI `10.5281/zenodo.9999999`
+- Ce dépôt de démonstration n'a pas de DOI autonome ; il est inclus dans l'archive du projet complet.
 
 ## Auditer ce dépôt avec ReproAudit-GL
 
