@@ -6,7 +6,7 @@ Workshop **INF4027** — *Génie logiciel à l'ère de l'intelligence artificiel
 Groupe 15 — Université de Yaoundé I  
 Version outil : `0.1.1` · Grille : `grid-v0.9`
 
-Archive du projet : [DOI Zenodo (toutes les versions)](https://doi.org/10.5281/zenodo.24741330) · [version v0.1.0](https://doi.org/10.5281/zenodo.24741331)
+Archive du projet : [DOI conceptuel Zenodo (toutes les versions)](https://doi.org/10.5281/zenodo.24741330) · [version v0.1.1](https://doi.org/10.5281/zenodo.24742942)
 
 ---
 
@@ -66,7 +66,8 @@ Entrée (dossier / URL Git / .zip)
 |-------------------|------|
 | C1–C4 | Documentation, licence, structure, archivage |
 | C5–C7 | Environnement et dépendances |
-| C8–C12 | Build, exécution, déterminisme, stabilité |
+| C8, C9, C11, C12 | Build, exécution et stabilité observée (Docker) |
+| C10 | Déterminisme statique et portabilité |
 
 **Niveaux :**
 
@@ -86,7 +87,7 @@ Chaque rapport contient aussi la section **« Ce que cet audit ne vérifie pas �
 
 - Python **3.11+**
 - `git` (pour les URL GitHub)
-- **Docker** (optionnel mais recommandé pour N2/N3)
+- **Docker** (nécessaire pour évaluer les critères dynamiques C8, C9, C11 et C12)
 - Connexion Internet (pour cloner une URL GitHub)
 
 ---
@@ -126,22 +127,34 @@ reproaudit --help
 
 ### 5.1. Test A — Dépôt de démonstration (local)
 
-Le dépôt `examples/demo_repo/` est un petit projet Python volontairement bien formé (README, licence, Dockerfile, graine, `reproaudit.yml`).
+Le dépôt `examples/demo_repo/` est un petit projet Python contrôlé pour la démonstration (README, licence, Dockerfile, graine et `reproaudit.yml`). Il ne possède pas de DOI autonome : il est inclus dans l'archive du projet complet.
 
-**Sans Docker (toujours possible) :**
+**Audit complet avec Docker (démo recommandée) :**
 
 ```bash
 source .venv/bin/activate
 ```
 
 ```bash
-reproaudit audit ./examples/demo_repo --skip-sandbox -o ./audit_output_demo
+docker info
 ```
 
-**Avec Docker (quand le démon tourne) :**
+Si l'image n'est pas encore en cache, la télécharger avant la démo :
+
+```bash
+docker pull python:3.11-slim
+```
+
+Puis lancer l'audit sans `--skip-sandbox` :
 
 ```bash
 reproaudit audit ./examples/demo_repo -o ./audit_output_demo
+```
+
+**Analyse statique seulement (ne démontre pas l'exécution Docker) :**
+
+```bash
+reproaudit audit ./examples/demo_repo --skip-sandbox -o ./audit_output_demo
 ```
 
 **Ou script unique :**
@@ -154,8 +167,10 @@ reproaudit audit ./examples/demo_repo -o ./audit_output_demo
 
 | Mode | Niveau typique |
 |------|----------------|
-| `--skip-sandbox` | `not_evaluable` (normal : C9 non exécuté) |
-| Docker OK | **N2** ou **N3** |
+| `--skip-sandbox` | `not_evaluable` (C9 n'a pas été exécuté) |
+| Docker disponible | dépend des résultats réels de C8, C9, C11 et C12 ; ne pas annoncer N2/N3 avant d'avoir vérifié le rapport |
+
+Pour la démo Docker, vérifier dans `sandbox_evidence.json` le build, les deux codes de sortie et les empreintes des sorties. Un simple `docker info` réussi ne prouve pas encore que l'audit complet a réussi.
 
 Ouvre le rapport :
 
@@ -318,24 +333,29 @@ Documents de conception : voir [`conception/`](conception/).
 
 ## 11. Démo soutenance (5 minutes) — déroulé conseillé
 
-1. Activer le venv  
-2. Lancer `./run_experiment.sh` ou l'audit du `demo_repo`  
-3. Montrer le résumé terminal (niveau, score, critères)  
-4. Ouvrir `audit_report.html` : 1 critère OK + 1 non évaluable avec raison  
+1. Vérifier `docker info` et précharger `python:3.11-slim` si nécessaire.
+2. Démarrer l'enregistrement, activer le venv et lancer l'audit **sans** `--skip-sandbox`.
+3. Montrer le build, les deux codes de sortie et les empreintes dans le terminal.
+4. Ouvrir `audit_output_demo/audit_report.html` et montrer les critères, leurs preuves et la couverture.
 5. Rappeler : *« on mesure la ré-exécutabilité technique, pas la science »*
 
-Enregistrer une **vidéo de secours** si le PC de soutenance est capricieux.
+Une vidéo de secours peut être utilisée si le PC de soutenance est capricieux ; préciser qu'il s'agit d'un enregistrement antérieur et ne pas la présenter comme une exécution live.
 
 ---
 
-## 12. Aide rapide dépannage
+## 12. Contenu à intégrer au rapport final
+
+Le cas pratique doit présenter le problème visé, la conception de l'outil, le protocole de démonstration, les résultats effectivement observés, leurs limites et les menaces à la validité. Ne pas présenter comme résultats une exécution Docker simulée ou un audit avec `--skip-sandbox`. Le guide de rédaction et les tableaux à compléter sont dans [`soutenance/CONTENU_RAPPORT_FINAL_CAS_PRATIQUE.md`](soutenance/CONTENU_RAPPORT_FINAL_CAS_PRATIQUE.md).
+
+## 13. Aide rapide dépannage
 
 | Problème | Cause probable | Solution |
 |----------|----------------|----------|
 | `reproaudit: command not found` | `.venv` non activé | `source .venv/bin/activate` |
 | `Could not resolve host: github.com` | Pas de DNS / Internet | Vérifier le réseau, ou auditer en local |
+| `permission denied` sur `/var/run/docker.sock` | Session utilisateur sans groupe Docker actif | `sudo usermod -aG docker "$USER"`, puis déconnexion/reconnexion complète ; vérifier `id -nG` et `docker info` |
 | Traceback collé dans le terminal | Texte collé par erreur | `Ctrl+C`, nouveau terminal, coller **une seule** commande |
-| Niveau `not_evaluable` | Sandbox non exécutée | Normal avec `--skip-sandbox` ; installer Docker pour N2/N3 |
+| Niveau `not_evaluable` | Sandbox non exécutée ou C9 non concluant | Vérifier le motif et la couverture dans le rapport ; ne pas présenter une analyse `--skip-sandbox` comme exécution complète |
 | `xdg-open` / Broken pipe | Navigateur Linux | Ouvrir le `.html` depuis Cursor ou avec `firefox` |
 
 ---

@@ -57,7 +57,7 @@ Nous prévoyons une **étude pilote** : comparer les niveaux N0–N3 de l’outi
 ### Reproductibilité
 C’est à la fois **l’objet étudié** et la contrainte de qualité de notre propre livrable : paquet reproductible, démo hors ligne possible, honnêteté sur les limites.
 
-L’IA entre aussi dans le cadre du workshop : comme outil du chercheur, comme objet d’étude (non-déterminisme, modèles fermés), et via un module LLM optionnel **hors score** — non bloquant pour le MVP présenté aujourd’hui.
+L’IA entre aussi dans le cadre du workshop : comme outil du chercheur et comme objet d’étude (non-déterminisme, modèles fermés). Un module LLM est envisagé, mais n’est pas implémenté dans le MVP présenté aujourd’hui.
 
 ---
 
@@ -143,33 +143,38 @@ Vous allez voir :
 
 *(Parler lentement, pointer l’écran.)*
 
+### Avant l’enregistrement
+
+Vérifier que `docker info` fonctionne. Si l’image n’est pas en cache, la télécharger avant de filmer :
+
+```bash
+docker pull python:3.11-slim
+```
+
 ### Minute 0–1 — Lancement
 
 « Nous activons l’environnement, puis nous lançons l’audit sur `examples/demo_repo`. »
 
 ```bash
 source .venv/bin/activate
-reproaudit audit ./examples/demo_repo --skip-sandbox -o ./audit_output_demo
+reproaudit audit ./examples/demo_repo -o ./audit_output_cas_pratique
 ```
 
-*(Si Docker est prêt : enlever `--skip-sandbox` et viser N2/N3.)*
+Ne pas annoncer un niveau à l’avance : lire le résultat réellement produit par l’audit.
 
 ### Minute 1–2 — Lecture du terminal
 
-« Voici le Module 1 : documentation et structure détectées.  
-Module 2 : environnement déclaré.  
-Module 4 : la grille C1 à C12.  
+« Voici le résultat du build, puis les codes de sortie des deux exécutions.
+Le tableau présente ensuite les preuves statiques, les critères d’exécution et la grille C1 à C12.
 
-Observez le **niveau** et le **score avec couverture**.  
-Sans Docker, plusieurs critères d’exécution restent non évaluables : c’est attendu, et c’est une force de l’outil — il n’invente pas un verdict. »
+Nous lisons le **niveau**, le **score avec couverture** et la comparaison des sorties. Un critère non évaluable est accompagné de sa raison ; l’outil ne le transforme pas en échec. »
 
 ### Minute 2–4 — Rapport HTML
 
-Ouvrir `audit_output_demo/audit_report.html`.
+Ouvrir `audit_output_cas_pratique/audit_report.html`.
 
 « Dans le rapport, chaque critère a un état et une **preuve**.  
-Par exemple, le README et la licence : Vérifié.  
-Ici, un critère Non évaluable : sandbox désactivée / Docker absent — avec la raison affichée.  
+Montrer une preuve vérifiée et un critère d’exécution avec son résultat réel.
 
 Et surtout la section obligatoire : **Ce que cet audit ne vérifie pas**.  
 Nous refusons de sur-promettre. »
@@ -230,6 +235,7 @@ Nous restons disponibles pour vos questions — sur la grille, le protocole d’
 - [ ] `./examples/demo_repo` présent  
 - [ ] Commande de démo testée le matin  
 - [ ] `audit_report.html` d’une run récente en secours  
-- [ ] Vidéo de secours enregistrée  
-- [ ] Docker optionnel testé **ou** assumé en `--skip-sandbox`  
+- [ ] Audit Docker complet testé sans `--skip-sandbox`
+- [ ] Résultats réels (build, codes de sortie, empreintes, couverture) notés
+- [ ] Vidéo de secours enregistrée, clairement identifiée comme enregistrement antérieur (pas une démonstration live).
 - [ ] Ce speech chronométré une fois à voix haute  

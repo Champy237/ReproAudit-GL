@@ -20,6 +20,6 @@
 | 6.4 | Module 3 Docker | Oui |
 | 6.5 | Pipeline + démo | Oui |
 | 6.6 | Tests + polish offline | Oui |
-| 6.7 | LLM (optionnel) | Oui |
+| 6.7 | LLM (optionnel, hors MVP) | Non |
 
 Règle : **une sous-phase à la fois**.

@@ -1,9 +1,9 @@
 # Phase 5 — Protocole d’évaluation (étude pilote)
 
-**Statut :** à valider par le groupe  
+**Statut du protocole :** à valider par le groupe
 **Source :** §7 du cahier des charges  
 **Prérequis :** Phases 1–4 validées  
-**Prochaine étape :** Phase 6 (implémentation code) — seulement après validation
+**Statut de l’étude :** protocole proposé ; aucune métrique d’évaluation humaine ne doit être annoncée avant la campagne.
 
 ---
 
@@ -23,14 +23,16 @@ Dans le chapitre, cela alimente surtout la **section 6** (cas pratique).
 
 ---
 
-## 2. Questions de recherche
+## 2. Question principale et analyses exploratoires
 
 | ID | Question | Sortie attendue |
 |----|----------|-----------------|
-| **QR1** | Accord outil ↔ consensus humain sur N0–N3, comparé à l’accord humain↔humain ? | κ pondéré + IC bootstrap |
-| **QR2** | Précision / rappel de l’outil sur les anomalies techniques ? | Par type d’anomalie / critère |
-| **QR3** | Gain ou perte de **temps humain total** avec l’outil ? | Minutes humaines (pas secondes machine) |
-| **QR4** | (exploratoire) Un LLM proche des humains sur les critères documentaires ? | κ + stabilité (3 runs) — optionnel |
+| **Question principale (QR1)** | Sur les 12 dépôts de test, quel est l’accord entre le niveau N0–N3 attribué par l’outil et le consensus humain ? | κ pondéré quadratique, accord brut, matrice de confusion et intervalle d’incertitude |
+| **QR2 (exploratoire)** | Comment l’outil détecte-t-il les anomalies techniques par critère ? | Précision/rappel descriptifs, effectifs et adjudications |
+| **QR3 (exploratoire)** | Quel temps humain est observé avec et sans outil ? | Minutes humaines, effectifs et dispersion |
+| **QR4 (exploratoire, optionnel)** | Comment un LLM se compare-t-il aux humains sur les critères documentaires ? | κ descriptif et stabilité sur 3 runs |
+
+Avec seulement **12 dépôts de test**, les conclusions et le κ seront incertains : les intervalles seront larges, et le κ peut varier fortement selon la prévalence et la répartition des niveaux. Présenter les effectifs, l’accord brut et la matrice de confusion avec le κ ; ne pas tirer de conclusion généralisable. Les quatre dépôts de calibration sont exclus de l’analyse principale.
 
 ---
 
@@ -42,7 +44,7 @@ Dans le chapitre, cela alimente surtout la **section 6** (cas pratique).
 |-----|--------|--------|
 | Calibration | **4** | Former les humains + régler l’outil ; **exclus** de l’analyse finale |
 | Test | **12** | Campagne + analyses |
-| **Total tiré** | **16** | |
+| **Total tiré** | **16** | 12 dépôts dans l’analyse de test ; calibration exclue |
 
 Répartition test visée : **4 dépôts × 3 strates**.
 
@@ -83,63 +85,79 @@ Au plus **2** dépôts GPU / données propriétaires, identifiés comme tels, po
 
 | Règle | Détail |
 |-------|--------|
-| Qui | ≥ **2 évaluateurs externes** au Groupe 15 (ex. groupe rapporteur) |
+| Qui | ≥ **2 évaluateurs indépendants**, externes au Groupe 15 (ex. groupe rapporteur) |
 | Qui ne juge pas le test | Les membres du Groupe 15 (concepteurs) |
 | Formation | Sur les **4 dépôts de calibration** + grille Phase 4 |
 | Aveugle | **Sans** voir la sortie de ReproAudit-GL |
 | Indépendance | Jugent séparément d’abord |
-| Consensus | Après : discussion ou 3ᵉ évaluateur |
+| Consensus | Après notation indépendante : discussion ou 3ᵉ évaluateur ; conserver les jugements initiaux |
 | Grille | **Mêmes** définitions C1–C12 et N0–N3 que l’outil |
 
-Pour QR2 : les humains donnent aussi un jugement de référence **par critère / anomalie**.
+Les évaluateurs consignent leurs verdicts avant de voir la sortie de l’outil. Pour QR2, ils donnent aussi un jugement de référence par critère/anomalie. Le consensus humain est établi ensuite, avec les preuves et les désaccords conservés.
 
 ---
 
 ## 5. Déroulement de la campagne
 
 ```text
-1. Calibration (4 dépôts) → former humains + ajuster règles outil
-2. GEL → étiquettes grid-v1.0 + tool-v1.0 (date + empreintes)
-3. Campagne test (12 dépôts) en parallèle :
+1. Calibration (4 dépôts) → former les évaluateurs et régler le protocole
+2. GEL avant test → grille réellement utilisée, version/commit exacts de l’outil, image, timeouts, règles et métriques
+3. Campagne test (12 dépôts) :
       - humains en aveugle
       - outil automatisé
       - (optionnel) LLM ×3 runs / dépôt
-4. Consensus humain
-5. Analyses (κ, précision/rappel, temps, sensibilité)
-6. Toute modif post-gel = déviation rapportée
+4. Consensus humain, établi avant de révéler les verdicts de l’outil
+5. Révélation des verdicts outil puis adjudication des divergences
+6. Analyse principale QR1 ; analyses QR2–QR4 et sensibilité exploratoires
+7. Toute modif post-gel = déviation rapportée
 ```
 
-### Contenu du gel (`grid-v1.0`, `tool-v1.0`)
+Le gel porte sur les versions réellement employées. À ce jour, la version publiée de l’outil est `0.1.1` et la grille implémentée est `grid-v0.9` ; ne pas présenter `grid-v1.0` ou `tool-v1.0` comme déjà actifs. Si une nouvelle grille est définie après calibration, la versionner et documenter le changement avant le test.
+
+### Contenu du gel
 
 - grille + poids ;
 - définitions N0–N3 ;
-- règles de l’outil ;
+- commit/tag exact de l’outil et règles ;
+- image Docker et versions de dépendances ;
 - timeouts ;
 - analyses prévues ;
 - prompts LLM si utilisés.
 
 ---
 
-## 6. Métriques (ce qu’on calcule)
+## 6. Métriques et adjudication
 
-### QR1 — Accord sur le niveau
+### QR1 — Analyse principale : accord sur le niveau
 
 1. **Humain–humain d’abord** : κ de Cohen **pondéré quadratique** + % accord + matrice de confusion.  
    Si κ humain faible → discuter la grille avant de juger l’outil.
-2. **Outil–consensus** : même κ + **IC bootstrap** (n de tirages fixé au gel).  
-   Dépôts « Non évaluable » : **exclus du κ**, rapportés à part.  
-   n=12 → intervalles larges : l’assumer.
+2. **Outil–consensus** : même κ, accord brut, matrice de confusion et intervalle bootstrap (nombre de tirages fixé au gel).
+   Les niveaux « Non évaluable » ne sont pas convertis en N0–N3 ; rapporter leur nombre et leurs motifs à part. Fixer avant l’analyse comment ils sont traités dans le calcul du κ.
+3. Rapporter les 12 observations individuellement sous forme anonymisée ou agrégée, les effectifs par niveau et les incertitudes. Avec n=12, interpréter ces estimations comme pilotes/descriptives, pas comme preuve de performance générale.
 
-### QR2 — Détection d’anomalies
+### QR2 — Détection d’anomalies (exploratoire)
 
-Précision / rappel au niveau des critères, contre le jugement humain, pour au minimum :
+Précision/rappel descriptifs au niveau des critères, contre le consensus humain, pour au minimum :
 
 - dépendances manquantes ;
 - échec de construction / d’exécution ;
 - graines absentes ;
 - chemins absolus.
 
-### QR3 — Temps humain
+### Table d’adjudication des divergences (notamment C7)
+
+Une ligne correspond à un dépôt × critère (ou à un import individuel pour C7). Conserver les deux jugements indépendants avant le consensus.
+
+| Dépôt / commit | Critère / anomalie | Détection de l’outil (preuve brute) | Verdict humain A | Verdict humain B | Consensus humain | Classement (TP/FP/FN/TN/NE) | Preuve vérifiée (fichier/ligne/config) | Décision et justification |
+|---|---|---|---|---|---|---|---|---|
+| [à compléter] | [ex. C7 / import] | [détecté, absent ou NE] | [verdict] | [verdict] | [verdict] | [à compléter] | [chemin, ligne, manifeste, log] | [retenu / corrigé / indécidable + motif] |
+
+Définitions par rapport au consensus humain : **TP**, anomalie signalée et confirmée ; **FP**, anomalie signalée mais non confirmée ; **FN**, anomalie non signalée mais confirmée ; **TN**, absence d’anomalie correctement reconnue. **NE** signifie non évaluable et n’est pas assimilé à TN. Justifier chaque décision avec une preuve traçable.
+
+Pour C7, vérifier notamment : module standard ou local, dépendance optionnelle ou limitée aux tests, imports conditionnels/dynamiques, code vendored, et correspondance entre nom importé et paquet distribué (par exemple `sklearn` / `scikit-learn`). Ne pas conclure à un faux positif à partir du seul nom de l’import.
+
+### QR3 — Temps humain (exploratoire)
 
 Comparer :
 
@@ -158,11 +176,11 @@ Organisation : autres évaluateurs, **ou** mêmes évaluateurs après délai + o
 - journal complet (modèle, version, prompt hash, sortie brute) ;
 - résultats présentés comme exploratoires.
 
-### Ablation RF-10 (si module suggestion de commande)
+### Ablation RF-10 (si module suggestion de commande, exploratoire)
 
 Proportion de dépôts passant de « Non évaluable (pas de commande) » → évaluable + exactitude des commandes proposées.
 
-### Sensibilité des poids (§7.7)
+### Sensibilité des poids (§7.7, exploratoire)
 
 Recalculer le score indicatif avec 3 jeux :
 
@@ -181,8 +199,8 @@ Comparer les classements (Kendall).
 |------|--------|--------|
 | Construit | Ré-exécutabilité ≠ reproductibilité ; poids conventionnels | Terminologie claire + sensibilité |
 | Interne | Biais sélection / évaluateurs / apprentissage | Strates + graine + aveugle + gel |
-| Externe | Python only, n=12, GPU hors scope | Pilote assumé, pas de généralisation |
-| Conclusion | IC larges, κ instable | Bootstrap + κ humain en référence |
+| Externe | Python only, n=12 en test, GPU hors scope | Pilote assumé, pas de généralisation |
+| Conclusion | IC larges, κ instable avec un faible effectif | Accord brut, effectifs, matrice de confusion et intervalles ; conclusions prudentes |
 | Fiabilité | Réseau, Docker, LLM non déterministe | Versions figées, double run, 3× LLM |
 | Limites outil | Pas de jugement scientifique / GPU | Non évaluable + section limites |
 
@@ -204,15 +222,15 @@ Comparer les classements (Kendall).
 | P1 | Étude pilote (pas expérience généralisable) | Oui | ☐ |
 | P2 | 12 test + 4 calibration ; 3 strates S1–S3 | Oui | ☐ |
 | P3 | ≥ 2 évaluateurs externes en aveugle | Oui | ☐ |
-| P4 | Gel `grid-v1.0` / `tool-v1.0` avant campagne test | Oui | ☐ |
-| P5 | QR1–QR3 obligatoires ; QR4 LLM optionnel | Oui | ☐ |
+| P4 | Gel des versions et du commit réellement utilisés avant campagne test | Oui | ☐ |
+| P5 | QR1 principale ; QR2–QR4 exploratoires, LLM optionnel | Oui | ☐ |
 | P6 | Contacter les évaluateurs dès maintenant | Oui | ☐ |
 
 ---
 
-## 10. Critère de fin de Phase 5
+## 10. Critère de fin du protocole
 
-Le groupe peut répondre :
+Avant de lancer le pilote, le groupe peut répondre :
 
 1. Combien de dépôts test / calibration ?  
 2. Qui note le jeu de test ?  
@@ -229,15 +247,4 @@ Checklist action immédiate :
 
 ## 11. Suite
 
-**Phase 6 = code** (premier MVP selon Phases 2–4).
-
-Ordre d’implémentation recommandé en Phase 6 :
-
-1. scaffold CLI + modèles de données  
-2. Module 1 (statique)  
-3. Module 2 (dépendances)  
-4. Module 4 (scoring + rapports) sur preuves partielles  
-5. Module 3 (Docker)  
-6. dépôt démo + tests  
-
-Dire **« Phase 5 validée »** puis **« on passe à la Phase 6 »** pour démarrer le code.
+La prochaine étape est la préparation du pilote : finaliser le corpus, contacter les évaluateurs, figer le protocole et vérifier la collecte des preuves. La campagne et ses résultats restent à réaliser ; ne rapporter aucune métrique humaine avant leur collecte effective.

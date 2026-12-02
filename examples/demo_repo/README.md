@@ -37,5 +37,6 @@ reproaudit audit ./examples/demo_repo
 reproaudit audit ./examples/demo_repo --skip-sandbox
 ```
 
-**Niveau attendu avec Docker + cache chaud :** N2 ou N3.  
-**Sans Docker :** niveau `not_evaluable` (C9 non exécuté) — normal.
+Lancer la première commande depuis la racine du projet ReproAudit-GL, avec Docker accessible. Sans Docker, `--skip-sandbox` ne réalise qu'une analyse statique et les critères d'exécution restent non évaluables. Le niveau et le score sont déterminés par les preuves réelles du rapport ; aucun niveau n'est garanti à l'avance.
+
+Le projet ReproAudit-GL complet est archivé sur Zenodo ; cette archive ne constitue pas un DOI autonome pour ce sous-dépôt de démonstration.

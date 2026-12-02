@@ -16,4 +16,4 @@ python main.py
 
 See `results/out.txt`.
 
-DOI: 10.5281/zenodo.1234567
+Fixture de test uniquement : la valeur DOI `10.5281/zenodo.1234567` est synthétique et sert à vérifier la détection des DOI. Elle ne correspond pas à une archive réelle.
