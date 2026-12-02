@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="1020" viewBox="0 0 840 1020" role="img" aria-labelledby="title description">
+  <title id="title">Architecture fonctionnelle de ReproAudit-GL</title>
+  <desc id="description">Un dépôt est analysé statiquement, ses dépendances sont inspectées, puis une sandbox Docker exécute la commande deux fois. Le scoring produit des rapports et des preuves avec leur couverture.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334155"/>
+    </marker>
+    <style>
+      .title { font: 700 25px Arial, Helvetica, sans-serif; fill: #102a43; }
+      .subtitle { font: 14px Arial, Helvetica, sans-serif; fill: #475569; }
+      .head { font: 700 16px Arial, Helvetica, sans-serif; fill: #102a43; }
+      .body { font: 14px Arial, Helvetica, sans-serif; fill: #243b53; }
+      .small { font: 13px Arial, Helvetica, sans-serif; fill: #334155; }
+      .card { stroke: #9fb3c8; stroke-width: 1.5; rx: 12; }
+      .arrow { stroke: #334155; stroke-width: 2; fill: none; marker-end: url(#arrow); }
+    </style>
+  </defs>
+
+  <rect width="840" height="1020" fill="#f8fafc"/>
+  <text class="title" x="40" y="46">Architecture fonctionnelle de ReproAudit-GL</text>
+  <text class="subtitle" x="40" y="72">Outil d'audit de la ré-exécutabilité technique · version 0.1.1 · grille grid-v0.9</text>
+
+  <rect class="card" x="40" y="100" width="760" height="75" fill="#eef2f6"/>
+  <text class="head" x="62" y="130">CIBLE</text>
+  <text class="body" x="62" y="155">Dossier local · URL GitHub · Archive ZIP</text>
+
+  <path class="arrow" d="M420 175 V198"/>
+  <rect class="card" x="40" y="205" width="760" height="100" fill="#e6f4ff"/>
+  <text class="head" x="62" y="235">M1 · ANALYSE STATIQUE</text>
+  <text class="body" x="62" y="262">
+    <tspan x="62" dy="0">README, licence, structure et fichiers présents</tspan>
+    <tspan x="62" dy="22">Commande candidate, graines et chemins absolus</tspan>
+  </text>
+
+  <path class="arrow" d="M420 305 V323"/>
+  <rect class="card" x="40" y="330" width="760" height="100" fill="#e6fffa"/>
+  <text class="head" x="62" y="360">M2 · DÉPENDANCES ET ENVIRONNEMENT</text>
+  <text class="body" x="62" y="387">
+    <tspan x="62" dy="0">Manifestes et versions déclarées</tspan>
+    <tspan x="62" dy="22">Imports comparés aux dépendances · version Python / image</tspan>
+  </text>
+
+  <path class="arrow" d="M420 430 V448"/>
+  <rect class="card" x="40" y="455" width="760" height="140" fill="#fff7e6"/>
+  <text class="head" x="62" y="485">M3 · SANDBOX DOCKER</text>
+  <text class="body" x="62" y="512">
+    <tspan x="62" dy="0">Construction de l'image puis deux exécutions isolées</tspan>
+    <tspan x="62" dy="22">Codes de sortie, journaux et empreintes SHA-256</tspan>
+    <tspan x="62" dy="22">Comparaison des sorties et des résultats attendus</tspan>
+  </text>
+
+  <path class="arrow" d="M420 595 V623"/>
+  <rect class="card" x="40" y="630" width="760" height="130" fill="#f2eaff"/>
+  <text class="head" x="62" y="660">M4 · SCORING ET RAPPORT</text>
+  <text class="body" x="62" y="687">
+    <tspan x="62" dy="0">Évaluation des critères C1–C12 avec états et preuves</tspan>
+    <tspan x="62" dy="22">Niveau, score indicatif, couverture et limites</tspan>
+  </text>
+
+  <path class="arrow" d="M420 760 V783"/>
+  <rect class="card" x="40" y="790" width="760" height="100" fill="#e8f5e9"/>
+  <text class="head" x="62" y="820">ARTEFACTS PRODUITS</text>
+  <text class="body" x="62" y="847">
+    <tspan x="62" dy="0">Rapports JSON, Markdown et HTML</tspan>
+    <tspan x="62" dy="22">Preuves statiques, dépendances et sandbox</tspan>
+  </text>
+
+  <rect x="40" y="915" width="760" height="65" rx="10" fill="#102a43"/>
+  <text x="60" y="941" style="font:700 13px Arial, Helvetica, sans-serif; fill:#ffffff">Si la sandbox ne peut pas être exécutée :</text>
+  <text x="60" y="963" style="font:13px Arial, Helvetica, sans-serif; fill:#d9e2ec">le motif est conservé et les critères concernés peuvent être not_evaluable.</text>
+  <text class="small" x="40" y="1005">Toujours lire le vecteur C1–C12 avec la couverture ; le score seul ne suffit pas.</text>
+</svg>

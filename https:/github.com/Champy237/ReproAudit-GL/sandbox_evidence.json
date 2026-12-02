@@ -1,0 +1,19 @@
+{
+  "skipped": false,
+  "skip_reason": null,
+  "build_ok": true,
+  "build_log": "Step 1/8 : FROM python:3.9-slim\n\n ---> 2d97f6910b16\nStep 2/8 : WORKDIR /app\n\n ---> Running in a766c085983c\n ---> Removed intermediate container a766c085983c\n ---> 7f12ada80c29\nStep 3/8 : RUN useradd -m -u 1000 auditor || true\n\n ---> Running in e7f0961eb0b5\n ---> Removed intermediate container e7f0961eb0b5\n ---> e5c551624a38\nStep 4/8 : COPY . /app\n\n ---> a6d4d96b64fa\nStep 5/8 : RUN pip install --no-cache-dir .\n\n ---> Running in 2e7ce0ca05f3\nProcessing /app\n  Installing build dependencies: started\n  Installing build dependencies: finished with status 'done'\n  Getting requirements to build wheel: started\n  Getting requirements to build wheel: finished with status 'done'\n  Preparing metadata (pyproject.toml): started\n  Preparing metadata (pyproject.toml): finished with status 'done'\nCollecting peppercorn\n  Downloading peppercorn-0.6-py3-none-any.whl (4.8 kB)\nBuilding wheels for collected packages: sampleproject\n  Building wheel for sampleproject (pyproject.toml): started\n  Building wheel for sampleproject (pyproject.toml): finished with status 'done'\n  Created wheel for sampleproject: filename=sampleproject-4.0.0-py3-none-any.whl size=4696 sha256=c52a4fb59aa0d05ba93518cbf25c89af1aa553405f76c8c9b339b001bbc52e10\n  Stored in directory: /tmp/pip-ephem-wheel-cache-f3bgdigl/wheels/48/5b/9e/815b53f5a8df8525f516b542a370cd64ff3531d89e06062b64\nSuccessfully built sampleproject\nInstalling collected packages: peppercorn, sampleproject\nSuccessfully installed peppercorn-0.6 sampleproject-4.0.0\n\u001b[91mWARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv\n\u001b[0m\n\u001b[91m\n[notice] A new release of pip is available: 23.0.1 -> 26.0.1\n[notice] To update, run: pip install --upgrade pip\n\u001b[0m\n ---> Removed intermediate container 2e7ce0ca05f3\n ---> 4de4660787d7\nStep 6/8 : RUN mkdir -p /app/results && chown -R 1000:1000 /app\n\n ---> Running in 21615a98bdfa\n ---> Removed intermediate container 21615a98bdfa\n ---> 2277d53eeb23\nStep 7/8 : USER 1000:1000\n\n ---> Running in 24e5e97a2e38\n ---> Removed intermediate container 24e5e97a2e38\n ---> 9cc95d29158c\nStep 8/8 : CMD [\"python\", \"--version\"]\n\n ---> Running in aaad4638d8b2\n ---> Removed intermediate container aaad4638d8b2\n ---> bd5f206e8d1a\nSuccessfully built bd5f206e8d1a\nSuccessfully tagged reproaudit-local:nhqou2x7",
+  "command_resolved": "pytest -q",
+  "run1_exit": 127,
+  "run2_exit": 127,
+  "run1_hashes": {},
+  "run2_hashes": {},
+  "hashes_match": null,
+  "expected_outputs_declared": false,
+  "expected_outputs_match": null,
+  "timed_out": false,
+  "extras": {
+    "run1_log": "sh: 1: pytest: not found\n",
+    "run2_log": "sh: 1: pytest: not found\n"
+  }
+}

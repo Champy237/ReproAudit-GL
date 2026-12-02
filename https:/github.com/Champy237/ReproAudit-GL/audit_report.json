@@ -1,0 +1,130 @@
+{
+  "tool_version": "0.1.1",
+  "grid_version": "grid-v0.9",
+  "timestamp": "2026-12-02T09:34:44Z",
+  "target": {
+    "input": "https://github.com/pypa/sampleproject",
+    "commit_or_hash": "621e4974ca25ce531773def586ba3ed8e736b3fc",
+    "mode": "online"
+  },
+  "level": "N0",
+  "level_label": "Non exploitable",
+  "indicative_score": 38.9,
+  "coverage": 0.9,
+  "criteria": [
+    {
+      "id": "C1",
+      "name": "Structure du README.md",
+      "status": "failed",
+      "weight": 10,
+      "points": 4.0,
+      "evidence": "README présent",
+      "reason": null
+    },
+    {
+      "id": "C2",
+      "name": "Licence et métadonnées",
+      "status": "verified",
+      "weight": 5,
+      "points": 5,
+      "evidence": "LICENSE.txt",
+      "reason": null
+    },
+    {
+      "id": "C3",
+      "name": "Organisation, données, tests",
+      "status": "failed",
+      "weight": 10,
+      "points": 7.0,
+      "evidence": "dossiers: src, tests; tests présents",
+      "reason": null
+    },
+    {
+      "id": "C4",
+      "name": "Archivage pérenne",
+      "status": "failed",
+      "weight": 5,
+      "points": 0,
+      "evidence": "Aucun DOI / Software Heritage détecté",
+      "reason": null
+    },
+    {
+      "id": "C5",
+      "name": "Déclaration de l'environnement",
+      "status": "verified",
+      "weight": 10,
+      "points": 7,
+      "evidence": "Fichier(s) de dépendances: pyproject.toml",
+      "reason": null
+    },
+    {
+      "id": "C6",
+      "name": "Épinglage des versions",
+      "status": "failed",
+      "weight": 10,
+      "points": 0.0,
+      "evidence": "Épinglage 0/3 (0%); non épinglées: check-manifest, coverage, peppercorn",
+      "reason": null
+    },
+    {
+      "id": "C7",
+      "name": "Complétude des imports",
+      "status": "failed",
+      "weight": 10,
+      "points": 0,
+      "evidence": "Imports non déclarés: nox",
+      "reason": null
+    },
+    {
+      "id": "C8",
+      "name": "Construction de l'environnement",
+      "status": "verified",
+      "weight": 10,
+      "points": 10,
+      "evidence": "Construction réussie",
+      "reason": null
+    },
+    {
+      "id": "C9",
+      "name": "Exécution sans erreur fatale",
+      "status": "failed",
+      "weight": 15,
+      "points": 0,
+      "evidence": "Échec exécution (exit 127): pytest -q",
+      "reason": null
+    },
+    {
+      "id": "C10",
+      "name": "Déterminisme (statique) et portabilité",
+      "status": "failed",
+      "weight": 5,
+      "points": 2.0,
+      "evidence": "aucune graine; pas de chemin absolu",
+      "reason": null
+    },
+    {
+      "id": "C11",
+      "name": "Stabilité observée",
+      "status": "not_evaluable",
+      "weight": 5,
+      "points": 0,
+      "evidence": "C9 en échec ou non conclu",
+      "reason": "C9 non évaluable ou en échec"
+    },
+    {
+      "id": "C12",
+      "name": "Conformité aux sorties attendues",
+      "status": "not_evaluable",
+      "weight": 5,
+      "points": 0,
+      "evidence": "Aucune sortie attendue déclarée",
+      "reason": "Aucune sortie attendue déclarée"
+    }
+  ],
+  "limitations": [
+    "Ne certifie pas la validité scientifique des résultats",
+    "N'attribue aucun badge ACM",
+    "Mesure la ré-exécutabilité technique, pas la reproductibilité complète",
+    "Imports non déclarés détectés: nox"
+  ]
+}

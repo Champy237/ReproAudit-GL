@@ -1,0 +1,52 @@
+{
+  "env_files": [
+    "pyproject.toml"
+  ],
+  "has_requirements_txt": false,
+  "has_pyproject_toml": true,
+  "has_environment_yml": false,
+  "has_dockerfile": false,
+  "dependencies": [
+    {
+      "name": "peppercorn",
+      "specifier": "",
+      "kind": "unconstrained",
+      "source_file": "pyproject.toml"
+    },
+    {
+      "name": "check-manifest",
+      "specifier": "",
+      "kind": "unconstrained",
+      "source_file": "pyproject.toml"
+    },
+    {
+      "name": "coverage",
+      "specifier": "",
+      "kind": "unconstrained",
+      "source_file": "pyproject.toml"
+    }
+  ],
+  "pinned_count": 0,
+  "total_deps": 3,
+  "pin_ratio": 0.0,
+  "unpinned_packages": [
+    "check-manifest",
+    "coverage",
+    "peppercorn"
+  ],
+  "declared_packages": [
+    "check-manifest",
+    "coverage",
+    "peppercorn"
+  ],
+  "third_party_imports": [
+    "nox"
+  ],
+  "missing_declarations": [
+    "nox"
+  ],
+  "python_requires": ">=3.9",
+  "suggested_image": "python:3.9-slim",
+  "python_image_available": true,
+  "not_evaluable_reasons": []
+}

@@ -281,6 +281,18 @@ Aide :
 reproaudit audit --help
 ```
 
+### Interface web locale (prototype)
+
+Le prototype propose aussi une interface graphique locale, sans dépendance web supplémentaire :
+
+```bash
+reproaudit web
+```
+
+Ouvre ensuite `http://127.0.0.1:8765` dans ton navigateur. Tu peux choisir un dossier ou ZIP local, ou un dépôt GitHub HTTPS. L'audit Docker complet est activé par défaut ; décoche l'option uniquement pour une analyse statique. Les rapports et preuves restent enregistrés dans un nouveau sous-dossier de `audit_output_web/`.
+
+Le serveur écoute uniquement sur `127.0.0.1` et accepte les URL HTTPS de `github.com` seulement. Arrête-le avec `Ctrl+C`. Cette interface est un prototype mono-utilisateur, pas un service à exposer sur Internet.
+
 ---
 
 ## 8. Tests automatiques (qualité du code)

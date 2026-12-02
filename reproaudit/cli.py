@@ -98,5 +98,25 @@ def audit(
         raise typer.Exit(code=1) from exc
 
 
+@app.command("web")
+def web(
+    port: int = typer.Option(
+        8765,
+        "--port",
+        min=1,
+        max=65535,
+        help="Port de l'interface web locale.",
+    ),
+) -> None:
+    """Ouvrir l'interface web locale de ReproAudit-GL."""
+    from reproaudit.web_app import serve
+
+    try:
+        serve(port)
+    except OSError as exc:
+        console.print(f"[red]Impossible de démarrer l'interface :[/red] {exc}")
+        raise typer.Exit(code=1) from exc
+
+
 if __name__ == "__main__":
     app()

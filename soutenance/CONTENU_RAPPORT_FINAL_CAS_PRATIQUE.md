@@ -17,11 +17,21 @@ ReproAudit-GL est un outil Python en ligne de commande. Pour la version publiée
 3. une construction Docker et, si elle aboutit, deux exécutions du projet ;
 4. un scoring selon la grille implémentée `grid-v0.9` et la génération de rapports JSON, Markdown et HTML.
 
-Chaque critère reçoit l'état `verified`, `failed` ou `not_evaluable`, avec une preuve. Le niveau N0–N3 et le score indicatif doivent être accompagnés de la couverture ; le score ne remplace pas le détail des critères.
+Le modèle d'évaluation comporte 12 critères (C1–C12). Chaque résultat associe un état (`verified`, `failed` ou `not_evaluable`), des points, une preuve et, si nécessaire, une raison. Le rapport global présente le niveau, le score indicatif, la couverture et les limites. `not_evaluable` est distinct d'un échec ; un score n'est donc interprétable qu'avec sa couverture et les critères non évalués.
+
+Le modèle conceptuel qui formalise les preuves, les états, le calcul du score et de la couverture ainsi que les règles N0–N3 est présenté dans [MODELE_EVALUATION_REPROAUDIT.md](./MODELE_EVALUATION_REPROAUDIT.md).
+
+Le classement complet des productions techniques demandées (étude de cas, prototype, diagramme, modèle et démonstration), avec leur état d’avancement, est dans [PRODUCTION_TECHNIQUE.md](./PRODUCTION_TECHNIQUE.md).
+
+### Schéma fonctionnel
+
+![Schéma fonctionnel de ReproAudit-GL](./diagramme_architecture_reproaudit.svg)
+
+Le fichier SVG est vectoriel et peut être inséré directement comme figure dans le rapport final.
 
 Version et archive : ReproAudit-GL `0.1.1`, DOI de version [10.5281/zenodo.24742942](https://doi.org/10.5281/zenodo.24742942). Le DOI conceptuel [10.5281/zenodo.24741330](https://doi.org/10.5281/zenodo.24741330) regroupe les versions.
 
-## 3. Deux cas complémentaires
+## 3. Dépôt contrôlé et essai technique supplémentaire
 
 ### 3.1 Dépôt contrôlé : `examples/demo_repo`
 
@@ -35,30 +45,29 @@ reproaudit audit ./examples/demo_repo -o ./audit_output_demo_complet
 
 Conserver le build (`build_ok` et `build_log`), les deux codes de sortie (`run1_exit`, `run2_exit`), les empreintes (`run1_hashes`, `run2_hashes`), leur comparaison, la vérification des sorties attendues et les rapports JSON/Markdown/HTML. Le SHA-256 attendu pour `out.txt` est `dc51b8c96c2d745df3bd5590d990230a482fd247123599548e0632fdbf97fc22` ; le rapport final doit toutefois citer les valeurs effectivement observées.
 
-Le rapport joint `audit_output/audit_report.md` est un ancien audit de `tests/fixtures/sample_repo` en mode `skip-sandbox` (outil 0.1.0, 65/100 sur 65 %). **Ce n’est pas le résultat de la démo contrôlée** et il ne doit pas être cité comme tel.
+Le rapport `audit_output_demo/audit_report.md` est un ancien audit en mode `skip-sandbox` (outil 0.1.0) et détectait un DOI synthétique dans l'ancienne version de la démo. Il ne représente ni l'état actuel du dépôt, ni un audit Docker complet. L'ancien `audit_output/audit_report.md` concerne quant à lui `tests/fixtures/sample_repo`. Aucun de ces rapports ne doit être cité comme résultat final de la démo.
 
-### 3.2 Dépôt réel : JUS_FRUITS
+### 3.2 Essai technique supplémentaire : `pypa/sampleproject`
 
-Présenter JUS_FRUITS comme un cas réel complémentaire pour discuter les limites des heuristiques et les faux positifs/faux négatifs, pas comme un dépôt contrôlé ni une vérité terrain. Renseigner le chemin réellement audité, le commit, la date, le mode Docker, le rapport et les preuves. En particulier, tout signalement C7 doit être confronté aux imports et aux fichiers de dépendances avant d’être interprété.
-
-Le rapport et les résultats de JUS_FRUITS restent à compléter à partir d’une exécution réelle. Ne pas inventer de verdict, de score ou de faux positif.
+Un audit complémentaire a été réalisé sur `https://github.com/pypa/sampleproject` afin d'observer le traitement d'une cible distante. Cet essai exploratoire est distinct de la démonstration contrôlée `examples/demo_repo` et ne la remplace pas. Ses résultats et ses limites sont détaillés à la section 5.2.
 
 ## 4. Protocole de la démonstration
 
-### Environnement à consigner
-
-Compléter avec les valeurs de la machine utilisée lors de l'audit final :
+### Environnement observé pour l'essai GitHub
 
 | Élément | Valeur observée |
 |---------|-----------------|
 | Système d'exploitation | Ubuntu 24.04.5 LTS |
-| Version Python locale | [à compléter avec `python --version`] |
+| Version Python locale (`.venv`) | 3.12.3 |
 | Version Docker | 29.1.3 |
-| Image de base | `python:3.11-slim` |
+| Image de base de la cible | `python:3.9-slim` |
 | Version ReproAudit-GL | `0.1.1` |
 | Version de grille | `grid-v0.9` |
-| Commit ou tag audité | [à relever dans le rapport / le dépôt] |
-| Date et heure | [à compléter] |
+| Cible et commit audité | `pypa/sampleproject` — `621e4974ca25ce531773def586ba3ed8e736b3fc` |
+| Date du rapport | `2026-12-02T12:20:58Z` |
+| Mode | `online` |
+
+Ces valeurs décrivent l'essai GitHub seulement. Pour `examples/demo_repo` et JUS_FRUITS, consigner séparément l'image, le commit et l'horodatage tirés de leurs propres rapports.
 
 ### Commande et conservation des preuves
 
@@ -79,6 +88,26 @@ Un premier essai a été bloqué par les permissions sur `/var/run/docker.sock` 
 Le premier audit du dépôt de démonstration a produit un niveau `not_evaluable`, un score indicatif de **89/100 sur 45 % de couverture**. C8 à C9 et C11 à C12 n'ont pas pu être évalués, car le processus d'audit n'avait pas accès au socket Docker. Ce score décrit donc uniquement le périmètre évalué lors de cet essai ; **il ne doit pas être présenté comme le résultat de l'audit Docker complet**.
 
 Parmi les résultats statiques affichés, C1, C2, C3, C5 et C10 étaient vérifiés ; C4 était en échec, et C6–C7 non évaluables. C4 est cohérent avec le périmètre : la démo n'a pas d'archive autonome, même si le projet parent est archivé sur Zenodo.
+
+### Essai Docker d'une cible GitHub — `pypa/sampleproject`
+
+Cet essai complémentaire a été exécuté en mode `online`, sans `--skip-sandbox`. Il permet d'observer le build et l'exécution d'une cible distante, mais ne constitue pas un résultat sur JUS_FRUITS ni sur la démo contrôlée.
+
+| Élément | Résultat observé |
+|---------|------------------|
+| Cible / commit | `https://github.com/pypa/sampleproject` / `621e4974ca25ce531773def586ba3ed8e736b3fc` |
+| Date du rapport | `2026-12-02T12:20:58Z` |
+| Build Docker (C8) | Réussi, image `python:3.9-slim` |
+| Commande résolue | `pytest -q` |
+| Exécution 1 / 2 (C9) | Code `127` / code `127` |
+| Journaux | `pytest: not found` dans les deux exécutions |
+| Empreintes (C11) | `run1_hashes={}`, `run2_hashes={}`, `hashes_match=null` |
+| Sorties attendues (C12) | Non déclarées ; `expected_outputs_match=null` |
+| Niveau / score / couverture | `N0` / `39/100` / `90 %` |
+
+Le vecteur d'états est : C1 `failed`, C2 `verified`, C3 `failed`, C4 `failed`, C5 `verified`, C6 `failed`, C7 `failed`, C8 `verified`, C9 `failed`, C10 `failed`, C11 `not_evaluable`, C12 `not_evaluable`. C11 et C12 ne sont pas des échecs de comparaison : aucune sortie n'a été produite et aucune sortie attendue n'était déclarée. Le build ayant réussi, le code `127` signale ici que la commande `pytest` n'était pas disponible dans l'image, pas une erreur d'accès au serveur Docker.
+
+Les signalements C4, C6 et C7 sont ceux de l'analyse automatique. Le signalement de `nox` et l'absence de métadonnée d'archivage détectée doivent être vérifiés manuellement avant de conclure à un faux positif ou à l'absence réelle d'archive. Les preuves sont dans `audit_output_github_complet/audit_report.md` et `audit_output_github_complet/sandbox_evidence.json`.
 
 ### Audit Docker complet du dépôt contrôlé — à compléter
 
@@ -120,7 +149,7 @@ Pour C7, examiner si le module est standard ou local, optionnel, utilisé seulem
 
 ## 7. Interprétation, limites et étude pilote
 
-Discuter ce que chaque cas permet réellement de conclure : pour la démo, comportement contrôlé et sortie attendue ; pour JUS_FRUITS, limites et alertes vérifiées par un humain. Ne pas généraliser à partir de ces deux cas.
+Discuter séparément les trois éléments : la démo contrôlée sert à vérifier un comportement attendu ; l'essai `pypa/sampleproject` montre qu'un build Docker réussi ne garantit pas que la commande détectée soit disponible ; JUS_FRUITS servira à discuter les alertes et limites sur le dépôt réel retenu. L'essai GitHub supplémentaire n'est pas une vérité terrain et ne doit pas être inclus dans le jeu pilote sans modification explicite du protocole.
 
 L’étude humaine reste un **pilote** : 12 dépôts de test, plus 4 dépôts de calibration exclus des analyses principales. La question principale porte sur l’accord du niveau N0–N3 entre l’outil et le consensus humain. Les analyses de détection par critère, du temps et toute analyse LLM sont exploratoires. Avec n=12, le κ et les conclusions sont incertains ; rapporter les effectifs, l’accord brut, la matrice de confusion et les intervalles, sans prétendre à une généralisation.
 
@@ -137,4 +166,4 @@ Si l'étude pilote avec évaluateurs humains n'a pas encore été menée, la dé
 
 ## 8. Conclusion du cas pratique
 
-Conclure sur la contribution et la portée réelles : ReproAudit-GL structure et accélère une partie de l'inspection technique, en rendant les preuves et les limites visibles. Il assiste le jugement humain ; il ne s'y substitue pas.
+À ce stade, le test distant de `pypa/sampleproject` a confirmé que ReproAudit-GL pouvait construire l'image, mais la commande résolue `pytest -q` a échoué deux fois faute d'être installée. Ce résultat illustre l'intérêt de distinguer build, exécution et stabilité, et de rapporter les preuves avec la couverture. Il ne démontre pas à lui seul la qualité générale de l'outil. L'audit Docker complet du dépôt contrôlé, l'audit JUS_FRUITS et le pilote humain restent à réaliser. ReproAudit-GL structure l'inspection technique et assiste le jugement humain ; il ne s'y substitue pas.

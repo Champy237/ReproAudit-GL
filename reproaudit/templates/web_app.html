@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#12304a">
+  <title>ReproAudit-GL — Prototype web</title>
+  <link rel="stylesheet" href="/app.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-mark" aria-hidden="true">R</div>
+    <div>
+      <p class="eyebrow">Prototype web local · version 0.1.1</p>
+      <h1>ReproAudit<span>-GL</span></h1>
+    </div>
+    <div class="local-badge"><span></span> Exécution locale</div>
+  </header>
+
+  <main>
+    <section class="intro">
+      <p class="eyebrow">AUDIT DE RÉ-EXÉCUTABILITÉ TECHNIQUE</p>
+      <h2>Un dépôt. Des preuves. Un rapport clair.</h2>
+      <p>Analyse la documentation, les dépendances et, si activée, l'exécution isolée du projet.</p>
+    </section>
+
+    <section class="panel" aria-labelledby="audit-title">
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">NOUVEL AUDIT</p>
+          <h2 id="audit-title">Choisir une cible</h2>
+        </div>
+        <div class="step-badge">M1 → M4</div>
+      </div>
+
+      <form id="audit-form">
+        <label for="target">Dossier local, archive ZIP ou URL GitHub HTTPS</label>
+        <div class="input-wrap">
+          <span aria-hidden="true">⌕</span>
+          <input id="target" name="target" type="text" required
+                 placeholder="./examples/demo_repo ou https://github.com/owner/repo"
+                 autocomplete="off">
+        </div>
+        <p class="hint">Les URL distantes sont limitées à github.com. Un dossier ou ZIP doit exister sur cette machine.</p>
+
+        <label class="sandbox-option" for="sandbox">
+          <input id="sandbox" name="sandbox" type="checkbox" checked>
+          <span class="checkmark" aria-hidden="true"></span>
+          <span>
+            <strong>Exécuter l'audit Docker complet</strong>
+            <small>Build et deux exécutions isolées · nécessite Docker</small>
+          </span>
+          <span class="recommended">Recommandé</span>
+        </label>
+
+        <button id="submit-button" type="submit">
+          <span id="button-label">Lancer l'audit</span>
+          <span aria-hidden="true">→</span>
+        </button>
+        <p class="safety-note">La sandbox reste activée par défaut. Décoche-la seulement pour une analyse statique.</p>
+      </form>
+
+      <div id="status" class="status" role="status" aria-live="polite" hidden></div>
+    </section>
+
+    <section id="results" class="results" aria-labelledby="results-title" hidden>
+      <div class="results-heading">
+        <div>
+          <p class="eyebrow">RÉSULTAT DE L'AUDIT</p>
+          <h2 id="results-title">Rapport</h2>
+        </div>
+        <span id="level-badge" class="level-badge"></span>
+      </div>
+      <div class="summary-grid">
+        <article class="summary-card">
+          <span>Score indicatif</span>
+          <strong id="score"></strong>
+          <small id="coverage"></small>
+        </article>
+        <article class="summary-card">
+          <span>Cible auditée</span>
+          <strong id="target-result"></strong>
+          <small id="commit"></small>
+        </article>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Critère</th><th>État</th><th>Points</th><th>Preuve</th></tr></thead>
+          <tbody id="criteria"></tbody>
+        </table>
+      </div>
+      <p class="output-path">Fichiers du rapport enregistrés dans <code id="output-dir"></code></p>
+      <p class="disclaimer">Le score doit toujours être lu avec le vecteur C1–C12 et la couverture. L'audit ne certifie pas la validité scientifique des résultats.</p>
+    </section>
+
+    <footer>
+      <span>ReproAudit-GL · Groupe 15 · INF4027</span>
+      <span>Assistant d'évaluation — le verdict final reste humain.</span>
+    </footer>
+  </main>
+</body>
+</html>

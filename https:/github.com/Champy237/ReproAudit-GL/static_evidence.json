@@ -1,0 +1,41 @@
+{
+  "local_path": "/tmp/reproaudit_632db3d42c23/src",
+  "commit_or_hash": "621e4974ca25ce531773def586ba3ed8e736b3fc",
+  "source_kind": "git",
+  "has_readme": true,
+  "readme_path": "README.md",
+  "readme_sections": [],
+  "candidate_command": null,
+  "has_license": true,
+  "license_path": "LICENSE.txt",
+  "has_citation_cff": false,
+  "has_structured_dirs": true,
+  "structure_dirs": [
+    "src",
+    "tests"
+  ],
+  "has_data_sample": false,
+  "has_download_script": false,
+  "has_tests": true,
+  "seeds": [],
+  "absolute_paths": [],
+  "python_files": [
+    "noxfile.py",
+    "tests/__init__.py",
+    "tests/test_simple.py",
+    "src/sample/__init__.py",
+    "src/sample/simple.py"
+  ],
+  "notebook_files": [],
+  "imports": [
+    "nox",
+    "os",
+    "sample",
+    "unittest"
+  ],
+  "archival_ids": [],
+  "language_supported": true,
+  "needs_gpu": false,
+  "needs_external_data_or_keys": false,
+  "not_evaluable_reasons": []
+}
